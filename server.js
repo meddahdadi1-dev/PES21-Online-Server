@@ -1,5 +1,6 @@
 
 const express = require("express");
+const matchmakingRouter = require("./routes/matchmaking");
 
 const app = express();
 
@@ -20,8 +21,11 @@ app.get("/health", (req, res) => {
   });
 });
 
+app.use("/api/queue", matchmakingRouter);
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`PES21 server running on port ${PORT}`);
 });
+
