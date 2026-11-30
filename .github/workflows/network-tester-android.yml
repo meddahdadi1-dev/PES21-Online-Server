@@ -10,6 +10,9 @@ on:
       - '.github/workflows/network-tester-android.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,7 +40,7 @@ jobs:
 
       - name: Build APK
         working-directory: network-test/android
-        run: gradle assembleDebug
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -45,3 +48,4 @@ jobs:
           name: PES-Network-Tester
           path: network-test/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
