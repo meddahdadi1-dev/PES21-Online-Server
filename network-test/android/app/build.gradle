@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.pes.networktester'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.pes.networktester'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+}
