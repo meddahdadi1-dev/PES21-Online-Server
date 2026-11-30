@@ -187,8 +187,8 @@ public class MainActivity extends Activity {
         int colon = value.lastIndexOf(':');
 
         if (colon <= 0) {
-            status("Enter peer endpoint as IPv4:port");
-            return;
+    status("DEBUG: value=[" + value + "] colon=" + colon);
+    return;
         }
 
         final String host = value.substring(0, colon);
