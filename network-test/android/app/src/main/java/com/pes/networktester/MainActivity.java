@@ -93,6 +93,12 @@ public class MainActivity extends Activity {
 
         statsView = new TextView(this);
         root.addView(statsView);
+        Button relayButton = new Button(this);
+relayButton.setText("Open WebSocket Relay Test");
+root.addView(relayButton);
+relayButton.setOnClickListener(v ->
+    startActivity(new android.content.Intent(this, RelayActivity.class))
+);
 
         setContentView(root);
 
