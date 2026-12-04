@@ -43,15 +43,25 @@ router.post("/join", (req, res) => {
     return res.json(getMatchResponse(playerMatches.get(id), id));
   }
 
-  const player = {
-    player_id: id,
-    player_name: String(player_name || "Player"),
-    team_name: String(team_name || ""),
-    team_id: Number(team_id) || 0,
-    rating: Number(rating) || 0,
-    lan_ip: String(lan_ip || ""),
-    udp_port: Number(udp_port) || 0
-  };
+  const forwarded = req.headers["x-forwarded-for"];
+const wanIp = String(forwarded || req.ip || "")
+  .split(",")[0]
+  .trim();
+
+const player = {
+  player_id: id,
+  user_id: Number(id),
+  player_name: String(player_name || "Player"),
+  user_name: String(player_name || "Player"),
+  team_name: String(team_name || ""),
+  team_id: Number(team_id) || 0,
+  base_team_id: Number(team_id) || 0,
+  rating: Number(rating) || 0,
+  lan_ip: String(lan_ip || ""),
+  wan_ip: wanIp,
+  udp_port: Number(udp_port) || 0,
+  port: Number(udp_port) || 0
+};
 
   if (waitingPlayers.has(id)) {
     waitingPlayers.set(id, player);
@@ -102,7 +112,7 @@ router.get("/status", (req, res) => {
   return res.json({ status: "IDLE" });
 });
 
-router.post("/cancel", (req, res) => {
+router.post(["/cancel", "/leave"], (req, res) => { {
   const id = String(req.body?.player_id || "").trim();
 
   if (!id) {
