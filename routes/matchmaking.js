@@ -112,7 +112,7 @@ router.get("/status", (req, res) => {
   return res.json({ status: "IDLE" });
 });
 
-router.post(["/cancel", "/leave"], (req, res) => { {
+router.post(["/cancel", "/leave"], (req, res) => {
   const id = String(req.body?.player_id || "").trim();
 
   if (!id) {
