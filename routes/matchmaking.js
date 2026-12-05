@@ -20,6 +20,12 @@ function getMatchResponse(match, playerId) {
 }
 
 router.post("/join", (req, res) => {
+  console.log("[PES21] JOIN RECEIVED:", {
+    body: req.body,
+    ip: req.ip,
+    time: new Date().toISOString()
+  });
+
   const {
     player_id,
     player_name,
